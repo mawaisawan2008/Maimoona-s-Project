@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore traditional Pakistani cuisine including Chapli Kabab, Sajji, Kashmiri Chai, Biryani, and cultural festivals like Shandur Polo, Basant, and Lok Virsa.">
+  <title>Food &amp; Culture — Discover Pakistan</title>
+  <style>
+    :root {
+      --bg-cream: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #f2ede4;
+      --green-deep: #1b4332;
+      --green-mid: #2d6a4f;
+      --accent-gold: #d4a373;
+      --accent-terra: #9c5221;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-soft: #e2dcd0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green-deep);
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    .site-header {
+      background-color: var(--green-deep);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .site-nav a[aria-current="page"] {
+      background-color: var(--accent-gold);
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    .page-banner {
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2.2rem 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terra);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .page-banner p {
+      max-width: 700px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      padding: 2.25rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.4rem;
+      max-width: 650px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .food-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .food-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .food-media {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .food-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .food-card:hover .food-media img {
+      transform: scale(1.04);
+    }
+
+    .food-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .region-pill {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      color: var(--green-deep);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .food-body h3 {
+      font-size: 1.2rem;
+    }
+
+    .food-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .festival-band {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2.25rem 0;
+    }
+
+    .festival-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .festival-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--green-deep);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 0.25s ease;
+    }
+
+    .festival-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .festival-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-terra);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .festival-card h3 {
+      font-size: 1.22rem;
+    }
+
+    .festival-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .next-cta {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--green-deep);
+      color: #ffffff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .site-footer {
+      background-color: var(--green-deep);
+      color: #e5e7eb;
+      margin-top: 2.5rem;
+      padding: 1.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .food-card, .food-media img, .festival-card, .btn, .site-nav a {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle cx="27" cy="8" r="2" fill="#d4a373"/>
+          <path d="M4 27 13 14l5 7 4-5 10 11H4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M13 28v-5a5 5 0 0 1 10 0v5M8 32h20" fill="none" stroke="#d4a373" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        Discover Pakistan
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="northern-areas.html">Northern Areas</a></li>
+          <li><a href="historical-places.html">Historical Places</a></li>
+          <li><a href="food-culture.html" aria-current="page">Food &amp; Culture</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Culinary Heritage &amp; Living Traditions</span>
+        <h1>Food &amp; Culture Across Pakistan</h1>
+        <p>
+          Every region brings its own kitchen craft and seasonal celebrations—from open-fire mountain roasts and pink salted tea to folk music gatherings and high-altitude polo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dishes-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="dishes-heading">Signature Traditional Dishes</h2>
+          <p>Four beloved dishes shaped by local spices, slow-cooking methods, and hospitality.</p>
+        </div>
+
+        <div class="food-grid">
+          <article class="food-card">
+            <div class="food-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f5ebe0'/%3E%3Ccircle cx='200' cy='130' r='82' fill='%23d4a373'/%3E%3Ccircle cx='200' cy='130' r='64' fill='%237f3e14'/%3E%3Ccircle cx='182' cy='112' r='11' fill='%23c1121f' opacity='0.85'/%3E%3Ccircle cx='222' cy='136' r='9' fill='%232d6a4f'/%3E%3Ccircle cx='192' cy='150' r='6' fill='%23faf8f5'/%3E%3Ccircle cx='215' cy='106' r='5' fill='%23e9c46a'/%3E%3C/svg%3E"
+                alt="Illustration of pan-seared Peshawari Chapli Kabab garnished with tomato and coriander"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="food-body">
+              <span class="region-pill">Peshawar &bull; Khyber Pakhtunkhwa</span>
+              <h3>Chapli Kabab</h3>
+              <p>
+                Spiced minced beef or mutton patties flattened by hand with crushed coriander, cumin, green chilies, and tangy dried pomegranate seeds, seared crisp on a wide iron griddle and served hot with naan.
+              </p>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23efe7da'/%3E%3Crect x='90' y='165' width='220' height='28' rx='10' fill='%239c5221'/%3E%3Cellipse cx='200' cy='130' rx='85' ry='42' fill='%23b57c52'/%3E%3Cpath d='M135 125 Q200 95 265 125' stroke='%23faf8f5' stroke-width='4' fill='none' opacity='0.6'/%3E%3Cpath d='M155 78 Q165 55 155 38 M200 72 Q210 50 200 32 M245 78 Q255 55 245 38' stroke='%23d4a373' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+                alt="Illustration of traditional roasted Balochi Sajji on a wooden platter"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="food-body">
+              <span class="region-pill">Quetta &bull; Balochistan</span>
+              <h3>Balochi Sajji</h3>
+              <p>
+                Whole lamb or chicken seasoned simply with rock salt and mild spice paste, skewered around an open wood fire for hours until tender outside and juicy inside, often paired with kaak (stone-baked bread).
+              </p>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f8edeb'/%3E%3Crect x='135' y='100' width='130' height='88' rx='24' fill='%23ffffff' stroke='%231b4332' stroke-width='4'/%3E%3Cellipse cx='200' cy='102' rx='61' ry='14' fill='%23e5989b'/%3E%3Cpath d='M265 118 C295 118 295 162 265 162' fill='none' stroke='%231b4332' stroke-width='5'/%3E%3Ccircle cx='185' cy='102' r='4' fill='%232d6a4f'/%3E%3Ccircle cx='212' cy='104' r='4' fill='%23d4a373'/%3E%3Crect x='110' y='188' width='180' height='12' rx='6' fill='%23d4a373'/%3E%3C/svg%3E"
+                alt="Illustration of a cup of pink Kashmiri Chai topped with pistachios and almonds"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="food-body">
+              <span class="region-pill">Kashmir &amp; Winter Streets</span>
+              <h3>Kashmiri Chai (Noon Chai)</h3>
+              <p>
+                Velvety rose-pink tea slow-simmered with green tea leaves, green cardamom, milk, and a subtle pinch of salt, finished with crushed pistachios and almonds for chilly northern evenings.
+              </p>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23fdf4e3'/%3E%3Cpath d='M95 125 L305 125 L275 195 L125 195 Z' fill='%231b4332'/%3E%3Cellipse cx='200' cy='125' rx='105' ry='22' fill='%23e9c46a'/%3E%3Cellipse cx='200' cy='120' rx='85' ry='14' fill='%23faf8f5'/%3E%3Ccircle cx='170' cy='118' r='6' fill='%239c5221'/%3E%3Ccircle cx='220' cy='122' r='6' fill='%232d6a4f'/%3E%3Ccircle cx='198' cy='112' r='5' fill='%23d4a373'/%3E%3C/svg%3E"
+                alt="Illustration of layered saffron and spiced rice in a traditional biryani bowl"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="food-body">
+              <span class="region-pill">Karachi &amp; Sindh</span>
+              <h3>Sindhi Biryani</h3>
+              <p>
+                Fragrant long-grain basmati rice layered over spiced meat, potatoes, dried plums, caramelized onions, fresh mint, and saffron-infused milk, steamed sealed ("dum") for deep aroma.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="festival-band" aria-labelledby="festivals-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="festivals-heading">Cultural Festivals &amp; Seasonal Traditions</h2>
+          <p>Celebrations that unite mountain communities, artisans, and city neighborhoods each year.</p>
+        </div>
+
+        <div class="festival-grid">
+          <article class="festival-card">
+            <span class="festival-meta">July &bull; Shandur Pass (3,700m)</span>
+            <h3>Shandur Polo Festival</h3>
+            <p>
+              Played between fierce yet friendly rivals from Gilgit and Chitral on the world's highest natural polo ground, freestyle mountain polo brings folk music, camping tents, and highland dances together under clear summer skies.
+            </p>
+          </article>
+
+          <article class="festival-card">
+            <span class="festival-meta">Spring &bull; Punjab Plains</span>
+            <h3>Basant &amp; Spring Traditions</h3>
+            <p>
+              Marking the arrival of warmer weather and blooming yellow mustard fields (sarson), spring traditions celebrate renewal with saffron-colored attire, seasonal sweets, folk poetry, and vibrant neighborhood gatherings.
+            </p>
+          </article>
+
+          <article class="festival-card">
+            <span class="festival-meta">Autumn &bull; Islamabad</span>
+            <h3>Lok Virsa Folk Festival (Lok Mela)</h3>
+            <p>
+              Hosted at the Shakarparian cultural complex, Lok Mela showcases artisans from every province—hand-blocked Ajrak textiles, Chitrali wool caps, blue Multani pottery, regional dances, and traditional street food stalls.
+            </p>
+          </article>
+        </div>
+
+        <div class="next-cta">
+          <div>
+            <h3>Have a favorite Pakistani dish or destination?</h3>
+            <p>Share your feedback or ask a travel question on our contact page.</p>
+          </div>
+          <a href="contact.html" class="btn">Open Contact Form &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Discover Pakistan &bull; University Web Development Assignment (Pure HTML5 &amp; CSS3)</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="northern-areas.html">Northern Areas</a>
+        <a href="historical-places.html">Historical Places</a>
+        <a href="food-culture.html">Food &amp; Culture</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

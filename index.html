@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore hidden gems, serene northern valleys, ancient forts, and rich culinary traditions across Pakistan.">
+  <title>Discover Pakistan — Hidden Gems &amp; Heritage</title>
+  <style>
+    :root {
+      --bg-cream: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #f2ede4;
+      --green-deep: #1b4332;
+      --green-mid: #2d6a4f;
+      --accent-gold: #d4a373;
+      --accent-terra: #9c5221;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-soft: #e2dcd0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green-deep);
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* GPU-friendly page entrance animation (transform & opacity only) */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background-color: var(--green-deep);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .site-nav a[aria-current="page"] {
+      background-color: var(--accent-gold);
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2.5rem 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      align-items: center;
+      gap: 2rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terra);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      font-size: 1.02rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background-color: var(--green-deep);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-soft);
+      color: var(--green-deep);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .hero-media {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Sections & Cards */
+    .section {
+      padding: 2rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.5rem;
+      max-width: 650px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-thumb {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-deep);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--accent-gold);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .card-link {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--green-mid);
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .card-link:hover {
+      transform: translateX(3px);
+    }
+
+    /* Highlight Banner */
+    .quote-band {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2rem 0;
+      margin-top: 1rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .pillar-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--green-deep);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--green-deep);
+      color: #e5e7eb;
+      margin-top: 2.5rem;
+      padding: 1.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .card, .card-thumb img, .btn, .site-nav a, .card-link {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle cx="27" cy="8" r="2" fill="#d4a373"/>
+          <path d="M4 27 13 14l5 7 4-5 10 11H4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M13 28v-5a5 5 0 0 1 10 0v5M8 32h20" fill="none" stroke="#d4a373" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        Discover Pakistan
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="northern-areas.html">Northern Areas</a></li>
+          <li><a href="historical-places.html">Historical Places</a></li>
+          <li><a href="food-culture.html">Food &amp; Culture</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Hidden Gems &amp; Living Heritage</span>
+            <h1>Explore the Quiet Beauty of Pakistan</h1>
+            <p>
+              Beyond busy cities and famous postcards lies a land of emerald alpine lakes, centuries-old brick forts, Silk Road valleys, and warm hospitality. Start your journey through lesser-known landscapes and timeless cultural traditions.
+            </p>
+            <div class="cta-group">
+              <a href="northern-areas.html" class="btn btn-primary">Explore Northern Valleys</a>
+              <a href="historical-places.html" class="btn btn-secondary">Visit Historic Forts</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 420'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b4332'/%3E%3Cstop offset='65%25' stop-color='%232d6a4f'/%3E%3Cstop offset='100%25' stop-color='%23d4a373'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='420' fill='url(%23sky)'/%3E%3Ccircle cx='510' cy='88' r='34' fill='%23faf8f5' opacity='0.9'/%3E%3Cpolygon points='0,310 130,150 255,310' fill='%23143325'/%3E%3Cpolygon points='175,310 330,105 485,310' fill='%231b4332'/%3E%3Cpolygon points='330,105 288,162 320,152 336,170 368,155' fill='%23faf8f5' opacity='0.92'/%3E%3Cpolygon points='390,310 530,155 640,290 640,310' fill='%23244f3c'/%3E%3Crect y='310' width='640' height='110' fill='%23d4a373' opacity='0.35'/%3E%3Cpath d='M0 335 Q160 315 320 340 T640 330 L640 420 L0 420 Z' fill='%231b4332' opacity='0.88'/%3E%3Cpath d='M180 420 Q295 365 360 340 Q420 365 490 420 Z' fill='%23faf8f5' opacity='0.28'/%3E%3C/svg%3E"
+              alt="Stylized illustration of snow-capped Karakoram mountains at dusk overlooking a serene valley river"
+              width="640"
+              height="420"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-labelledby="why-pakistan">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-pakistan">Why Travel Off the Beaten Path?</h2>
+          <p>Pakistan offers dramatic geographic variety within a single trip—from high-altitude meadows to Indus plains and ancient crossroads.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar-box">
+            <h3>Serene High Valleys</h3>
+            <p>Quiet side valleys in Hunza, Baltistan, and Swat offer peaceful trails, glacial streams, and clear night skies away from crowds.</p>
+          </article>
+          <article class="pillar-box">
+            <h3>Living History</h3>
+            <p>Walk through Gandhara monasteries, Mughal courtyards, and Suri-era stone fortifications that shaped South Asian heritage.</p>
+          </article>
+          <article class="pillar-box">
+            <h3>Regional Hospitality</h3>
+            <p>Every province welcomes travelers with distinct flatbreads, slow-cooked stews, pink Kashmiri tea, and seasonal folk festivals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-heading">Featured Destinations &amp; Guides</h2>
+          <p>Choose a chapter below to explore detailed places, cultural traditions, or send an inquiry.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-thumb">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23d8e2dc'/%3E%3Cpolygon points='0,180 95,65 190,180' fill='%232d6a4f'/%3E%3Cpolygon points='140,180 255,40 375,180' fill='%231b4332'/%3E%3Cpolygon points='255,40 228,76 250,70 266,82 284,74' fill='%23faf8f5'/%3E%3Crect y='180' width='400' height='70' fill='%2352796f'/%3E%3Cpath d='M0 205 Q100 192 200 205 T400 205 L400 250 L0 250 Z' fill='%231b4332' opacity='0.45'/%3E%3C/svg%3E"
+                alt="Illustration of emerald alpine lake beneath tall northern peaks"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="card-body">
+              <span class="tag">North</span>
+              <h3>Hunza, Skardu &amp; Swat</h3>
+              <p>Discover lesser-explored valleys like Chapursan and Basho alongside glacial lakes and panoramic mountain passes.</p>
+              <a href="northern-areas.html" class="card-link">Explore Northern Areas &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f2e8dc'/%3E%3Crect x='45' y='95' width='310' height='115' fill='%23b57c52'/%3E%3Crect x='45' y='80' width='35' height='25' fill='%239c5221'/%3E%3Crect x='110' y='80' width='35' height='25' fill='%239c5221'/%3E%3Crect x='182' y='80' width='35' height='25' fill='%239c5221'/%3E%3Crect x='255' y='80' width='35' height='25' fill='%239c5221'/%3E%3Crect x='320' y='80' width='35' height='25' fill='%239c5221'/%3E%3Cpath d='M165 210 L165 140 Q200 105 235 140 L235 210 Z' fill='%231b4332'/%3E%3Crect y='210' width='400' height='40' fill='%23d4a373'/%3E%3C/svg%3E"
+                alt="Illustration of sandstone fort battlements and arched gateway"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="card-body">
+              <span class="tag">Heritage</span>
+              <h3>Forts &amp; Ancient Ruins</h3>
+              <p>Step inside Rohtas Fort, the Buddhist ruins of Taxila, and the Mughal sandstone halls of Lahore Fort.</p>
+              <a href="historical-places.html" class="card-link">View Historical Places &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23faf0e6'/%3E%3Ccircle cx='200' cy='135' r='72' fill='%23d4a373'/%3E%3Ccircle cx='200' cy='135' r='56' fill='%239c5221'/%3E%3Ccircle cx='185' cy='125' r='10' fill='%23e9c46a'/%3E%3Ccircle cx='218' cy='142' r='11' fill='%232d6a4f'/%3E%3Ccircle cx='204' cy='115' r='8' fill='%23faf8f5'/%3E%3Cpath d='M80 210 Q200 190 320 210' stroke='%231b4332' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                alt="Illustration of a traditional clay platter with spiced dishes and herbs"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="card-body">
+              <span class="tag">Culture</span>
+              <h3>Flavors &amp; Festivals</h3>
+              <p>Taste Peshawari Chapli Kabab, Balochi Sajji, and pink Kashmiri Chai while discovering seasonal festivals.</p>
+              <a href="food-culture.html" class="card-link">Explore Food &amp; Culture &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23e9ede9'/%3E%3Crect x='75' y='65' width='250' height='135' rx='10' fill='%23ffffff' stroke='%231b4332' stroke-width='4'/%3E%3Cpolyline points='75,70 200,145 325,70' fill='none' stroke='%23d4a373' stroke-width='5'/%3E%3Ccircle cx='200' cy='145' r='8' fill='%231b4332'/%3E%3C/svg%3E"
+                alt="Illustration of a travel postcard and message envelope"
+                width="400"
+                height="250"
+              >
+            </div>
+            <div class="card-body">
+              <span class="tag">Connect</span>
+              <h3>Questions &amp; Feedback</h3>
+              <p>Have a favorite Pakistani destination or travel question? Use our quick inquiry form to share your thoughts.</p>
+              <a href="contact.html" class="card-link">Go to Contact Form &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Discover Pakistan &bull; University Web Development Assignment (Pure HTML5 &amp; CSS3)</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="northern-areas.html">Northern Areas</a>
+        <a href="historical-places.html">Historical Places</a>
+        <a href="food-culture.html">Food &amp; Culture</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

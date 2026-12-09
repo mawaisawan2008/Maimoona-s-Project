@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send travel feedback, questions, and favorite destination picks through the Discover Pakistan contact form.">
+  <title>Contact — Discover Pakistan</title>
+  <style>
+    :root {
+      --bg-cream: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #f2ede4;
+      --green-deep: #1b4332;
+      --green-mid: #2d6a4f;
+      --accent-gold: #d4a373;
+      --accent-terra: #9c5221;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-soft: #e2dcd0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green-deep);
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    .site-header {
+      background-color: var(--green-deep);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .site-nav a[aria-current="page"] {
+      background-color: var(--accent-gold);
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    .page-banner {
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2.2rem 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terra);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .page-banner p {
+      max-width: 680px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      padding: 2.25rem 0;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .form-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+
+    .form-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Pure CSS confirmation banner shown via :target when form submits */
+    .submit-notice {
+      display: none;
+      background-color: #edf6f0;
+      border: 1px solid var(--green-mid);
+      border-left: 5px solid var(--green-deep);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+      color: var(--green-deep);
+      font-size: 0.94rem;
+    }
+
+    .submit-notice:target {
+      display: block;
+      animation: fadeUp 0.35s ease-out both;
+    }
+
+    .submit-notice a {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--green-deep);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      border: 1px solid #cfc7b8;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--green-mid);
+      outline-offset: 1px;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      justify-self: start;
+      background-color: var(--green-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.45rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover,
+    .btn-submit:focus-visible {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .info-stack {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .info-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.3rem 1.4rem;
+    }
+
+    .info-card h2 {
+      font-size: 1.22rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .info-card ul {
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill-link {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--accent-gold);
+      color: var(--green-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    .pill-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .site-footer {
+      background-color: var(--green-deep);
+      color: #e5e7eb;
+      margin-top: 2.5rem;
+      padding: 1.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .submit-notice:target, .btn-submit, .pill-link, .site-nav a {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle cx="27" cy="8" r="2" fill="#d4a373"/>
+          <path d="M4 27 13 14l5 7 4-5 10 11H4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M13 28v-5a5 5 0 0 1 10 0v5M8 32h20" fill="none" stroke="#d4a373" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        Discover Pakistan
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="northern-areas.html">Northern Areas</a></li>
+          <li><a href="historical-places.html">Historical Places</a></li>
+          <li><a href="food-culture.html">Food &amp; Culture</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Feedback &amp; Travel Inquiries</span>
+        <h1>Get in Touch</h1>
+        <p>
+          Have a question about lesser-known valleys, heritage monuments, or regional dishes? Share your message and favorite destination below.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Contact Form and Information">
+      <div class="container contact-layout">
+        <article class="form-card">
+          <h2>Send a Message</h2>
+          <p>All fields are required. This static HTML form validates inputs natively without JavaScript.</p>
+
+          <div id="submitted" class="submit-notice" role="status">
+            <strong>Thank you for your inquiry!</strong> Your form passed HTML5 validation and was submitted in demo mode.
+            <br>
+            <a href="contact.html">Reset form</a>
+          </div>
+
+          <form action="#submitted" method="get">
+            <div class="field-group">
+              <label for="visitor-name">Full Name</label>
+              <input
+                type="text"
+                id="visitor-name"
+                name="name"
+                placeholder="e.g., Ayesha Khan"
+                required
+                minlength="2"
+                autocomplete="name"
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="visitor-email">Email Address</label>
+              <input
+                type="email"
+                id="visitor-email"
+                name="email"
+                placeholder="e.g., ayesha@university.edu.pk"
+                required
+                autocomplete="email"
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="favorite-destination">Favorite Destination</label>
+              <select id="favorite-destination" name="destination" required>
+                <option value="" disabled selected>Choose a destination...</option>
+                <option value="hunza">Hunza &amp; Chapursan Valley</option>
+                <option value="skardu">Skardu, Basho &amp; Deosai Plains</option>
+                <option value="swat">Swat Valley &amp; Gabin Jabba</option>
+                <option value="rohtas">Rohtas Fort (Qila Rohtas)</option>
+                <option value="taxila">Taxila &amp; Gandhara Ruins</option>
+                <option value="lahore-fort">Lahore Fort (Shahi Qila)</option>
+                <option value="food-culture">Pakistani Food &amp; Festivals</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="visitor-message">Message or Question</label>
+              <textarea
+                id="visitor-message"
+                name="message"
+                placeholder="Share a travel question, feedback, or hidden gem recommendation..."
+                required
+                minlength="10"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Inquiry</button>
+          </form>
+        </article>
+
+        <aside class="info-stack">
+          <div class="info-card">
+            <h2>Project Details</h2>
+            <p>
+              <strong>Discover Pakistan</strong> is a 5-page semantic HTML5 and pure CSS3 university web development project built to load smoothly on both mobile phones and older laptops.
+            </p>
+            <ul>
+              <li>Zero external CSS frameworks or JavaScript libraries</li>
+              <li>Responsive Flexbox &amp; CSS Grid layouts</li>
+              <li>GPU-friendly <code>transform</code> and <code>opacity</code> transitions</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h2>Responsible Travel Notes</h2>
+            <ul>
+              <li>Carry reusable bottles and pack out all waste from alpine lakes.</li>
+              <li>Respect local customs and dress modestly in rural valleys and shrines.</li>
+              <li>Support local guesthouses, artisans, and licensed heritage guides.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h2>Explore All Pages</h2>
+            <p>Jump straight to any section of the guide:</p>
+            <div class="quick-links">
+              <a href="index.html" class="pill-link">Home</a>
+              <a href="northern-areas.html" class="pill-link">Northern Areas</a>
+              <a href="historical-places.html" class="pill-link">Historical Places</a>
+              <a href="food-culture.html" class="pill-link">Food &amp; Culture</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Discover Pakistan &bull; University Web Development Assignment (Pure HTML5 &amp; CSS3)</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="northern-areas.html">Northern Areas</a>
+        <a href="historical-places.html">Historical Places</a>
+        <a href="food-culture.html">Food &amp; Culture</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

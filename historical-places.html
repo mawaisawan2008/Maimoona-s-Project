@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Rohtas Fort, Taxila, and Lahore Fort with historical context and visitor highlights.">
+  <title>Historical Places — Discover Pakistan</title>
+  <style>
+    :root {
+      --bg-cream: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #f2ede4;
+      --green-deep: #1b4332;
+      --green-mid: #2d6a4f;
+      --accent-gold: #d4a373;
+      --accent-terra: #9c5221;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-soft: #e2dcd0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green-deep);
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    .site-header {
+      background-color: var(--green-deep);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .site-nav a[aria-current="page"] {
+      background-color: var(--accent-gold);
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    .page-banner {
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2.2rem 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terra);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .page-banner p {
+      max-width: 700px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      padding: 2.25rem 0;
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .heritage-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .heritage-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .heritage-media {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .heritage-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .heritage-card:hover .heritage-media img {
+      transform: scale(1.04);
+    }
+
+    .heritage-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .era-tag {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      color: var(--accent-terra);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .heritage-body h2 {
+      font-size: 1.35rem;
+    }
+
+    .heritage-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .highlights {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.91rem;
+    }
+
+    .highlights h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .highlights ul {
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    .etiquette-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .etiquette-panel h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .etiquette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .etiquette-item h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .etiquette-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .next-cta {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--green-deep);
+      color: #ffffff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .site-footer {
+      background-color: var(--green-deep);
+      color: #e5e7eb;
+      margin-top: 2.5rem;
+      padding: 1.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .heritage-card, .heritage-media img, .btn, .site-nav a {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle cx="27" cy="8" r="2" fill="#d4a373"/>
+          <path d="M4 27 13 14l5 7 4-5 10 11H4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M13 28v-5a5 5 0 0 1 10 0v5M8 32h20" fill="none" stroke="#d4a373" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        Discover Pakistan
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="northern-areas.html">Northern Areas</a></li>
+          <li><a href="historical-places.html" aria-current="page">Historical Places</a></li>
+          <li><a href="food-culture.html">Food &amp; Culture</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">UNESCO Heritage &amp; Ancient Crossings</span>
+        <h1>Historical Places: Stone, Brick &amp; Centuries of Stories</h1>
+        <p>
+          From ancient Buddhist universities along the Silk Road to towering sandstone ramparts in Punjab, Pakistan's monuments preserve layers of architectural and cultural history.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Featured Historical Sites">
+      <div class="container">
+        <div class="heritage-grid">
+          <article class="heritage-card">
+            <div class="heritage-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23efe6d8'/%3E%3Crect x='30' y='110' width='420' height='140' fill='%23b08968'/%3E%3Crect x='30' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='95' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='160' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='225' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='290' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='355' y='90' width='40' height='25' fill='%239c5221'/%3E%3Crect x='410' y='90' width='40' height='25' fill='%239c5221'/%3E%3Cpath d='M195 250 L195 160 Q240 120 285 160 L285 250 Z' fill='%231b4332'/%3E%3Crect y='250' width='480' height='50' fill='%23d4a373'/%3E%3C/svg%3E"
+                alt="Illustration of Rohtas Fort stone walls and grand arched Sohail Gate"
+                width="480"
+                height="300"
+              >
+            </div>
+            <div class="heritage-body">
+              <span class="era-tag">1541–1548 &bull; Jhelum, Punjab</span>
+              <h2>Rohtas Fort (Qila Rohtas)</h2>
+              <p>
+                Built under Sher Shah Suri atop a strategic hill overlooking the Kahan River gorge, Rohtas Fort is an extraordinary example of early Muslim military architecture that was never taken by storm. Its 4-kilometer stone perimeter surrounds a quiet village today.
+              </p>
+              <div class="highlights">
+                <h3>Visitor Highlights</h3>
+                <ul>
+                  <li>Sohail Gate and Kabuli Gate with carved sandstone balconies</li>
+                  <li>Massive stepped ramparts with panoramic views of Potohar hills</li>
+                  <li>Rani Mahal and historic stepped water wells (baolis)</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <div class="heritage-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23e9ede9'/%3E%3Crect x='95' y='195' width='290' height='38' fill='%23a68a64'/%3E%3Crect x='135' y='162' width='210' height='33' fill='%23b08968'/%3E%3Cpath d='M165 162 A75 75 0 0 1 315 162 Z' fill='%23d4a373'/%3E%3Crect x='232' y='68' width='16' height='26' fill='%239c5221'/%3E%3Ccircle cx='390' cy='70' r='26' fill='%23d4a373' opacity='0.5'/%3E%3Crect y='233' width='480' height='67' fill='%232d6a4f' opacity='0.8'/%3E%3C/svg%3E"
+                alt="Illustration of an ancient Gandhara stone stupa dome at Taxila"
+                width="480"
+                height="300"
+              >
+            </div>
+            <div class="heritage-body">
+              <span class="era-tag">c. 6th Century BCE – 5th Century CE</span>
+              <h2>Taxila &amp; Gandhara Ruins</h2>
+              <p>
+                Located near Rawalpindi, ancient Taxila stood at the crossroads of South, Central, and West Asia. It flourished as a renowned center of Buddhist scholarship and Gandhara sculpture, blending local craftsmanship with Hellenistic influence.
+              </p>
+              <div class="highlights">
+                <h3>Visitor Highlights</h3>
+                <ul>
+                  <li>Dharmarajika Stupa and quiet Jaulian hilltop monastery</li>
+                  <li>Sirkap city ruins with grid-planned ancient streets</li>
+                  <li>Taxila Museum housing finely carved Gandhara stone reliefs</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <div class="heritage-media">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23f7ede2'/%3E%3Crect x='65' y='125' width='350' height='125' fill='%239c5221'/%3E%3Crect x='50' y='95' width='45' height='155' fill='%237f3e14'/%3E%3Crect x='385' y='95' width='45' height='155' fill='%237f3e14'/%3E%3Cpath d='M165 125 Q240 65 315 125 Z' fill='%23faf8f5' stroke='%23d4a373' stroke-width='4'/%3E%3Cpath d='M205 250 L205 170 Q240 140 275 170 L275 250 Z' fill='%231b4332'/%3E%3Crect y='250' width='480' height='50' fill='%232d6a4f'/%3E%3C/svg%3E"
+                alt="Illustration of Lahore Fort red sandstone facade and white marble pavilion"
+                width="480"
+                height="300"
+              >
+            </div>
+            <div class="heritage-body">
+              <span class="era-tag">16th–17th Century &bull; Lahore</span>
+              <h2>Lahore Fort (Shahi Qila)</h2>
+              <p>
+                Rebuilt in brick and red sandstone by Emperor Akbar and enriched with white marble pavilions by Jahangir and Shah Jahan, the Shahi Qila anchors the Walled City of Lahore. Every courtyard reflects a different era of Mughal artistry.
+              </p>
+              <div class="highlights">
+                <h3>Visitor Highlights</h3>
+                <ul>
+                  <li>Sheesh Mahal (Palace of Mirrors) and delicate Naulakha Pavilion</li>
+                  <li>Monumental Alamgiri Gate facing the Badshahi Mosque</li>
+                  <li>Intricate glazed tile Picture Wall along the northern facade</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="etiquette-panel" aria-labelledby="etiquette-heading">
+          <h2 id="etiquette-heading">Heritage Preservation &amp; Visiting Tips</h2>
+          <div class="etiquette-grid">
+            <div class="etiquette-item">
+              <h3>Arrive Early Morning</h3>
+              <p>Soft morning sunlight highlights carved sandstone and lets you explore courtyards peacefully before midday heat.</p>
+            </div>
+            <div class="etiquette-item">
+              <h3>Respect Fragile Masonry</h3>
+              <p>Avoid climbing crumbling wall edges or touching delicate mirror and lime-plaster surfaces inside historic rooms.</p>
+            </div>
+            <div class="etiquette-item">
+              <h3>Hire Local Site Guides</h3>
+              <p>Licensed museum and fort guides share lesser-known inscriptions and stories while supporting local heritage workers.</p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="next-cta">
+          <div>
+            <h3>Hungry after exploring historic forts?</h3>
+            <p>Discover traditional Pakistani dishes and colorful regional festivals.</p>
+          </div>
+          <a href="food-culture.html" class="btn">Explore Food &amp; Culture &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Discover Pakistan &bull; University Web Development Assignment (Pure HTML5 &amp; CSS3)</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="northern-areas.html">Northern Areas</a>
+        <a href="historical-places.html">Historical Places</a>
+        <a href="food-culture.html">Food &amp; Culture</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
