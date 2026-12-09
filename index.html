@@ -321,11 +321,16 @@
 
     /* Highlight Banner */
     .quote-band {
-      background-color: var(--bg-soft);
+      background-color: #1B3B2B;
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
       padding: 2rem 0;
       margin-top: 1rem;
+    }
+
+    .quote-band .section-head h2,
+    .quote-band .section-head p {
+      color: #FAF8F5;
     }
 
     .pillars {
@@ -340,16 +345,24 @@
       border-left: 4px solid var(--green-deep);
       border-radius: 8px;
       padding: 1rem 1.15rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-box:hover,
+    .pillar-box:focus-within {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--accent-gold);
     }
 
     .pillar-box h3 {
       font-size: 1.05rem;
       margin-bottom: 0.35rem;
+      color: #1F2937;
     }
 
     .pillar-box p {
       font-size: 0.92rem;
-      color: var(--text-muted);
+      color: #1F2937;
     }
 
     /* Footer */
@@ -389,7 +402,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fade-in, .card, .card-thumb img, .btn, .site-nav a, .card-link {
+      .fade-in, .card, .card-thumb img, .btn, .site-nav a, .card-link, .pillar-box {
         animation: none;
         transition: none;
       }
